@@ -1,0 +1,505 @@
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================
+   PIXEL PROJECT — FIGMA DESIGN SYSTEM
+======================================== */
+
+:root {
+  --primary: #2A2522;
+  --primary-2: #F1EADC;
+  --secondary: #3A332F;
+  --secondary-2: #DDD3C0;
+  --accent: #D9622B;
+
+  /* Light theme */
+  --bg: var(--primary-2);
+  --surface: var(--secondary-2);
+  --ink: var(--primary);
+  --muted: var(--secondary);
+}
+
+.dark {
+  /* Dark theme */
+  --bg: var(--primary);
+  --surface: var(--secondary);
+  --ink: var(--primary-2);
+  --muted: var(--secondary-2);
+}
+
+/* ========================================
+   TYPOGRAPHY
+======================================== */
+
+html {
+  --display: "Cormorant Garamond";
+  --body: "Inter Variable";
+  scroll-behavior: smooth;
+}
+
+html[lang="fa"] {
+  --display: "Parastoo";
+  --body: "Vazirmatn Variable";
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+}
+
+h1,
+h2,
+h3,
+.font-display,
+.brand-logo {
+  font-family: var(--display);
+}
+
+.font-sans {
+  font-family: var(--body);
+}
+
+html[lang="fa"] * {
+  letter-spacing: 0 !important;
+}
+
+/* ========================================
+   TAILWIND TOKENS
+======================================== */
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sand: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+
+  --color-panel: var(--secondary);
+  --color-night: var(--primary);
+  --color-cream: var(--primary-2);
+  --color-accent: var(--accent);
+
+  --font-display: var(--display);
+  --font-sans: var(--body);
+}
+
+/* ========================================
+   LANDSCAPE — LIGHT
+======================================== */
+
+.landscape {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background-color: #bdbab3;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      #bdbab3 0%,
+      #c1beb6 14%,
+      #c4b5a3 23%,
+      #b58b6a 31%,
+      #a57856 39%,
+      #a06f4d 47%,
+      #996744 54%,
+      #90603f 63%,
+      #795035 71%,
+      #987b65 80%,
+      #b7aaa0 89%,
+      #c5c2bc 100%
+    );
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+}
+
+/* Subtle organic grain texture */
+
+.landscape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.19;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+}
+
+/* DARK MODE */
+
+.dark .landscape {
+  background-color: #2a2522;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      #514a43 0%,
+      #494039 16%,
+      #594638 28%,
+      #644630 40%,
+      #533927 53%,
+      #483023 66%,
+      #40342d 80%,
+      #342f2b 100%
+    );
+}
+
+/* ========================================
+   HERO — ANIMATED COLOR ATMOSPHERE
+======================================== */
+
+/* Light theme */
+
+.hero-section {
+  --hero-base: #F1EADC;
+  --hero-gray: rgba(189, 186, 179, 0.65);
+  --hero-sand: rgba(221, 211, 192, 0.8);
+  --hero-brown: rgba(185, 143, 105, 0.55);
+  --hero-orange: rgba(217, 98, 43, 0.22);
+  --hero-deep: rgba(58, 51, 47, 0.16);
+
+  position: relative;
+  isolation: isolate;
+  background-color: var(--hero-base);
+  color: var(--ink);
+}
+
+/* Dark theme */
+
+.dark .hero-section {
+  --hero-base: #1A1715;
+  --hero-gray: rgba(189, 186, 179, 0.16);
+  --hero-sand: rgba(130, 105, 82, 0.3);
+  --hero-brown: rgba(110, 72, 48, 0.48);
+  --hero-orange: rgba(217, 98, 43, 0.3);
+  --hero-deep: rgba(10, 8, 7, 0.55);
+}
+
+/* Animated color layer */
+
+.hero-color-motion {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 20%,
+      var(--hero-gray),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 75% 30%,
+      var(--hero-sand),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 55% 65%,
+      var(--hero-brown),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 85% 85%,
+      var(--hero-orange),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      var(--hero-base),
+      var(--hero-deep)
+    );
+
+  background-size: 180% 180%;
+  animation: hero-color-flow 7s ease-in-out infinite alternate;
+}
+
+/* First moving light */
+
+/* Second moving light */
+
+.hero-color-motion::after {
+  content: "";
+  position: absolute;
+
+  width: 70%;
+  height: 80%;
+  right: -20%;
+  bottom: -25%;
+
+  background: radial-gradient(
+    ellipse,
+    var(--hero-deep) 0%,
+    var(--hero-gray) 40%,
+    transparent 72%
+  );
+
+  filter: blur(90px);
+  animation: hero-light-two 8s ease-in-out infinite alternate;
+}
+
+/* Color movement */
+
+@keyframes hero-color-flow {
+  0% {
+    background-position: 0% 20%;
+  }
+
+  50% {
+    background-position: 100% 70%;
+  }
+
+  100% {
+    background-position: 20% 100%;
+  }
+}
+
+/* First light movement */
+
+@keyframes hero-light-one {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(35%, 20%) scale(1.25);
+  }
+
+  100% {
+    transform: translate(65%, -15%) scale(0.9);
+  }
+}
+
+/* Second light movement */
+
+@keyframes hero-light-two {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-40%, -25%) scale(1.2);
+  }
+
+  100% {
+    transform: translate(-15%, 20%) scale(0.9);
+  }
+}
+
+/* ========================================
+   OTHER BACKGROUNDS
+======================================== */
+
+.clay {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
+    linear-gradient(
+      180deg,
+      #B3AFA8 0%,
+      #BBA48C 40%,
+      #B58D69 70%,
+      #C09A77 100%
+    );
+}
+
+.dune {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"),
+    linear-gradient(
+      180deg,
+      #C5C1B8 0%,
+      #D0C9BB 55%,
+      #B99676 76%,
+      #C3BFB6 100%
+    );
+}
+
+/* ========================================
+   CONTACT CTA ANIMATION
+======================================== */
+
+@keyframes contact-cta-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-cta-rise {
+  animation: contact-cta-rise 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.contact-cta-rise-2 {
+  animation-delay: 150ms;
+}
+
+.contact-cta-rise-3 {
+  animation-delay: 300ms;
+}
+
+/* ========================================
+   ACCESSIBILITY — REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-color-motion,
+  .hero-color-motion::before,
+  .hero-color-motion::after {
+    animation: none !important;
+  }
+
+  .contact-cta-rise,
+  .contact-cta-rise-2,
+  .contact-cta-rise-3 {
+    animation: none !important;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+/* Warm trapped silhouettes behind glass */
+.hero-section {
+  --warm-glow: rgba(224, 116, 55, 0.42);
+  --warm-light: rgba(255, 190, 125, 0.55);
+  --warm-shadow: rgba(91, 48, 29, 0.32);
+}
+
+.dark .hero-section {
+  --warm-glow: rgba(230, 104, 47, 0.48);
+  --warm-light: rgba(255, 159, 91, 0.42);
+  --warm-shadow: rgba(0, 0, 0, 0.55);
+}
+
+.hero-color-motion {
+  isolation: isolate;
+  overflow: hidden;
+  background-blend-mode: screen, screen, normal, normal, normal;
+}
+
+/* Warm moving lights */
+.hero-color-motion::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 18% 42%, var(--warm-light), transparent 16%),
+    radial-gradient(ellipse at 72% 25%, var(--warm-glow), transparent 20%),
+    radial-gradient(ellipse at 48% 78%, var(--warm-light), transparent 18%),
+    radial-gradient(ellipse at 88% 65%, var(--warm-glow), transparent 17%);
+  filter: blur(35px);
+  opacity: 0.9;
+  animation: trapped-lights 5s ease-in-out infinite alternate;
+}
+
+/* Blurred human-like shadows pressing against glass */
+.hero-color-motion .glass-figures {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.42;
+  filter: blur(19px);
+}
+
+.hero-color-motion .glass-figures::before,
+.hero-color-motion .glass-figures::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 280px;
+  border-radius: 48% 48% 35% 35%;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(65, 39, 29, 0.48), transparent 30%),
+    radial-gradient(ellipse at 50% 65%, rgba(82, 45, 29, 0.4), transparent 65%);
+}
+
+.hero-color-motion .glass-figures::before {
+  left: 17%;
+  top: 24%;
+  transform: rotate(-12deg);
+  animation: figure-one 6s ease-in-out infinite alternate;
+}
+
+.hero-color-motion .glass-figures::after {
+  right: 16%;
+  top: 35%;
+  transform: rotate(10deg) scale(0.85);
+  animation: figure-two 7s ease-in-out infinite alternate;
+}
+
+/* Hands pressing the glass */
+.hero-color-motion .glass-hands {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.32;
+  filter: blur(9px);
+  background:
+    radial-gradient(ellipse 32px 48px at 24% 43%, rgba(65, 38, 27, 0.55), transparent 75%),
+    radial-gradient(ellipse 28px 42px at 29% 48%, rgba(65, 38, 27, 0.5), transparent 75%),
+    radial-gradient(ellipse 35px 50px at 76% 54%, rgba(65, 38, 27, 0.55), transparent 75%),
+    radial-gradient(ellipse 25px 42px at 81% 49%, rgba(65, 38, 27, 0.5), transparent 75%);
+  animation: hands-pressure 4s ease-in-out infinite alternate;
+}
+
+@keyframes trapped-lights {
+  0% {
+    transform: translate(-3%, 2%) scale(0.95);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(4%, -3%) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes figure-one {
+  0% { transform: translate(0, 0) rotate(-12deg); }
+  50% { transform: translate(12px, -8px) rotate(-7deg); }
+  100% { transform: translate(22px, 5px) rotate(-15deg); }
+}
+
+@keyframes figure-two {
+  0% { transform: translate(0, 0) scale(0.85) rotate(10deg); }
+  50% { transform: translate(-14px, 10px) scale(0.95) rotate(5deg); }
+  100% { transform: translate(-5px, -12px) scale(0.88) rotate(14deg); }
+}
+
+@keyframes hands-pressure {
+  0% { transform: scale(0.96); opacity: 0.18; }
+  100% { transform: scale(1.08); opacity: 0.42; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-color-motion::before,
+  .hero-color-motion .glass-figures::before,
+  .hero-color-motion .glass-figures::after,
+  .hero-color-motion .glass-hands {
+    animation: none !important;
+  }
+}
+html[lang="en"] #studio h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+}
