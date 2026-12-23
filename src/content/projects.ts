@@ -30,7 +30,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "sayeh-art",
+    slug: "sayeh",
     name: "Sayeh Art",
     category: {
       fa: "وب‌سایت فروشگاهی محصولات هنری",
@@ -74,7 +74,7 @@ export const projects: Project[] = [
     year: "2026",
   },
   {
-    slug: "kabir-lastik",
+    slug: "kabir",
     name: "Kabir Lastik",
     category: {
       fa: "وب‌سایت شرکتی و صنعتی",

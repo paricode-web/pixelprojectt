@@ -16,7 +16,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
   const isFa = locale === "fa";
 
   return (
-    <main className="bg-bg px-4 pb-28 pt-32 font-sans text-ink md:px-10 md:pt-44">
+    <main className="bg-[#DDD3C0] px-4 pb-28 pt-32 font-sans text-ink md:px-10 md:pt-44">
       <header className="mx-auto mb-16 max-w-6xl text-center md:mb-28">
         <h1 className="font-display text-5xl leading-[1.25] md:text-8xl">
           {isFa ? "کارهای منتخب" : "Selected work"}

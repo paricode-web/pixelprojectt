@@ -38,6 +38,16 @@ export function Header({ locale, t }: HeaderProps) {
     { label: t.nav.contact, href: `${home}/contact` },
   ];
 
+  const cta = (
+    <Link
+      href={`${home}/start-project`}
+      onClick={closeMenu}
+      className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm text-bg transition-colors hover:bg-accent hover:text-white md:px-6"
+    >
+      {t.cta.start}
+    </Link>
+  );
+
   const controls = (
     <div className="flex items-center gap-3">
       <ThemeToggle label={t.nav.theme} />
@@ -49,7 +59,7 @@ export function Header({ locale, t }: HeaderProps) {
     <header
       ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 border-b text-ink transition-colors duration-300 ${
-        scrolled ? "border-ink/10 bg-bg/90 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent"
+       scrolled ? "border-ink/10 bg-bg/90 backdrop-blur-md" : "border-transparent bg-transparent"
       }`}
     >
       <div className="flex items-center justify-between gap-4 px-5 py-3 md:px-12 lg:px-16">
@@ -66,17 +76,23 @@ export function Header({ locale, t }: HeaderProps) {
           ))}
         </nav>
 
-        <div className="hidden md:block">{controls}</div>
+        <div className="hidden items-center gap-6 md:flex">
+          {controls}
+          {cta}
+        </div>
 
+        <div className="flex items-center gap-2 md:hidden">
+          {cta}
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="min-h-11 min-w-11 shrink-0 font-display text-xl transition-colors hover:text-accent md:hidden"
+          className="min-h-11 min-w-11 shrink-0 font-display text-xl transition-colors hover:text-accent"
         >
           {open ? t.nav.close : t.nav.menu}
         </button>
+        </div>
       </div>
 
       {open && (

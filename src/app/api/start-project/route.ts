@@ -135,16 +135,22 @@ export async function POST(request: Request) {
     ].join("\n");
 
     // 3. Create Deal in New Inquiry stage
-    const dealProperties = {
-      dealname: `${name} — ${projectType}`,
-      pipeline: "default",
-      dealstage: "6688784605",
-      description: projectDescription,
-      lead_source: "Pixel Project website",
-      client_lead_status: "new_inquiry",
-      program_scope_summary:
-        data.description?.trim() || services || projectType,
-    };
+   const dealProperties = {
+  dealname: `${name} — ${projectType}`,
+  pipeline: "default",
+  dealstage: "6688784605",
+
+  description: projectDescription,
+
+  lead_source: "Pixel Project website",
+  client_lead_status: "new_inquiry",
+
+  program_scope_summary:
+    data.description?.trim() || services || projectType,
+
+  project_budget_range: data.budget?.trim() || "",
+  project_timeline: data.timeline?.trim() || "",
+};
 
     const dealResponse = await fetch(
       "https://api.hubapi.com/crm/v3/objects/deals",

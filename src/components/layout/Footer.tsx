@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Locale } from "@/content/dictionary";
 import { contacts } from "@/content/contact";
-import { Button } from "@/components/ui/Button";
 
 export function Footer({ locale }: { locale: Locale }) {
   const isFa = locale === "fa";
@@ -15,27 +14,12 @@ export function Footer({ locale }: { locale: Locale }) {
     { label: pick("استودیو", "Studio"), href: `${home}/about` },
     { label: pick("کارها", "Work"), href: `${home}/projects` },
     { label: pick("تماس", "Contact"), href: `${home}/contact` },
+    { label: pick("شروع پروژه", "Start a project"), href: `${home}/start-project` },
   ];
 
   return (
-    <footer dir={isFa ? "rtl" : "ltr"} className="border-t border-ink/15 bg-bg px-5 pb-6 pt-16 text-ink md:px-12 md:pt-24 lg:px-16">
-      <div className="grid gap-10 border-b border-ink/15 pb-16 md:grid-cols-[1fr_auto] md:items-end">
-        <div className="max-w-3xl">
-          <h2 className="font-display text-4xl leading-[1.4] md:text-6xl lg:text-7xl">
-            {pick("بیایید چیزی ارزشمند بسازیم.", "Let's make something meaningful.")}
-          </h2>
-          <p className="mt-5 max-w-xl text-sm leading-8 text-muted md:text-base">
-            {pick("اگر ایده‌ای دارید یا می‌خواهید وب‌سایت بسازید، خوشحال می‌شویم درباره‌اش صحبت کنیم.", "Have an idea or need a website for your business? Let's talk about it.")}
-          </p>
-        </div>
-        <div className="w-fit">
-          <Button href={`${home}/contact`} variant="solid" className="min-h-14 px-7">
-            {pick("شروع گفتگو", "Start a conversation")}
-          </Button>
-        </div>
-      </div>
-
-      <div className="grid gap-12 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
+    <footer dir={isFa ? "rtl" : "ltr"} className="border-t border-ink/15 bg-bg px-5 pb-6 pt-14 text-ink md:px-12 md:pt-20 lg:px-16">
+      <div className="grid gap-12 pb-12 md:grid-cols-[1.4fr_1fr_1fr] md:pb-16">
         <div>
           <Link href={home} className="font-display text-3xl">
             {pick("پیکسل پروژه", "Pixel Project")}<span className="text-accent">.</span>

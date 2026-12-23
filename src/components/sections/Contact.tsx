@@ -86,13 +86,13 @@ export function Contact({ t, locale }: { t: Dictionary; locale: Locale }) {
                 {t.cta.start}
               </Button>
 
-              <Button
-                href={`/${locale}#work`}
-                variant="outline"
-                className="contact-cta-rise contact-cta-rise-2"
-              >
-                {t.cta.work}
-              </Button>
+            <Button
+  href={`/${locale}/projects`}
+  variant="outline"
+  className="contact-cta-rise contact-cta-rise-2"
+>
+  {t.cta.work}
+</Button>
 
               <Button
                 href={`/${locale}#services`}

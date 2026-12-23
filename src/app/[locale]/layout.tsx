@@ -106,6 +106,7 @@ return (
 
     <body className="w-full overflow-x-clip">
       <Header key={locale} locale={locale} t={dictionaries[locale]} />
+     
       {children}
         <Footer locale={locale} />
     </body>
