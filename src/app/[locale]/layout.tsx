@@ -29,7 +29,7 @@ import {
 /* ========================================
    STATIC PARAMS
 ======================================== */
-
+export const dynamicParams = false;
 export const generateStaticParams = () =>
   locales.map((locale) => ({ locale }));
 
@@ -56,13 +56,34 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
 
   const t = dictionaries[locale];
+  const description = t.about.paragraphs[0];
 
   return {
-    title: t.brand,
-    description: t.about.paragraphs[0],
+    metadataBase: new URL("https://pixelprojecte.ir"),
+
+    title: {
+      default: t.brand,
+      template: `%s | ${t.brand}`,
+    },
+
+    description,
+
+    applicationName: t.brand,
+
+    robots: {
+      index: true,
+      follow: true,
+    },
+
+    openGraph: {
+      type: "website",
+      siteName: t.brand,
+      title: t.brand,
+      description,
+      locale: locale === "fa" ? "fa_IR" : "en_US",
+    },
   };
 }
-
 /* ========================================
    THEME INITIALIZATION
 ======================================== */

@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
+import type { Metadata } from "next";
+import { isLocale } from "@/content/dictionary";
 import type { Locale } from "@/content/dictionary";
 import { getProjectBySlug, projects } from "@/content/projects";
 
@@ -12,7 +13,55 @@ type ProjectDetailPageProps = {
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
+export async function generateMetadata({
+  params,
+}: ProjectDetailPageProps): Promise<Metadata> {
+  const { locale, slug } = await params;
 
+  if (!isLocale(locale)) return {};
+
+  const project = getProjectBySlug(slug);
+
+  if (!project) return {};
+
+  const title = project.name;
+  const description = project.intro[locale];
+
+  return {
+    title,
+    description,
+
+    alternates: {
+      canonical: `/${locale}/projects/${slug}`,
+      languages: {
+        fa: `/fa/projects/${slug}`,
+        en: `/en/projects/${slug}`,
+        "x-default": `/fa/projects/${slug}`,
+      },
+    },
+
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: `/${locale}/projects/${slug}`,
+      images: [
+        {
+          url: project.image,
+          alt: project.name,
+        },
+      ],
+      locale: locale === "fa" ? "fa_IR" : "en_US",
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [project.image],
+    },
+  };
+}
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   const { locale, slug } = await params;
   const project = getProjectBySlug(slug);
