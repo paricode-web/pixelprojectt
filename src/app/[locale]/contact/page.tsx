@@ -1,6 +1,10 @@
+import { pageMetadata } from "@/content/seo";
 import { notFound } from "next/navigation";
 import { dictionaries, isLocale } from "@/content/dictionary";
 import { contacts } from "@/content/contact";
+
+export const generateMetadata = ({ params }: { params: Promise<{ locale: string }> }) =>
+  pageMetadata(params, "contact");
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

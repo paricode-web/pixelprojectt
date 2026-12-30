@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/content/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,6 +10,9 @@ const glows = [
   ["#14223a", "#b98a55", "#2f4f7f"],
   ["#e9ddcc", "#c4572e", "#f0b48a"],
 ];
+
+export const generateMetadata = ({ params }: { params: Promise<{ locale: string }> }) =>
+  pageMetadata(params, "projects");
 
 export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

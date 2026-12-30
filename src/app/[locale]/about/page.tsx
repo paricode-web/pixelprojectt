@@ -1,6 +1,10 @@
+import { pageMetadata } from "@/content/seo";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { dictionaries, isLocale } from "@/content/dictionary";
+
+export const generateMetadata = ({ params }: { params: Promise<{ locale: string }> }) =>
+  pageMetadata(params, "about");
 
 export default async function AboutPage({
   params,
